@@ -3,8 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>M2 IM – Semester 3 overview</title>
-<meta name="claude:search" content="A simple white web page that gathers every exam, midterm and deliverable of a master's semester. The first tab is a dashboard table of deadlines in date order with course colour tags and a status; the other tabs give each course's grading, dates, instructions and open questions. Works like a small class intranet or study planner.">
+<title>M2 IM – Semester 3 Assessment Overview</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -12,7 +11,7 @@
 :root{
   color-scheme:light;
   --bg:#ffffff; --ink:#10223a; --muted:#5b6b80; --line:#e3e8ef; --soft:#f5f8fb;
-  --accent:#1f8fd6; --done:#2e8b57; --up:#1f8fd6; --tbc:#c97a00;
+  --accent:#1f8fd6; --done:#2e8b57; --up:#1f8fd6;
   --title:'Outfit',system-ui,sans-serif; --text:'Inter',system-ui,sans-serif;
 }
 *{box-sizing:border-box;min-width:0}
@@ -31,21 +30,39 @@ a{color:var(--accent)}
 header{border-bottom:1px solid var(--line);padding:28px 0 0}
 header h1{font-size:clamp(28px,4vw,40px);font-weight:600}
 header p{color:var(--muted);margin:6px 0 18px;font-size:15px}
-nav{display:flex;gap:6px;overflow-x:auto;padding-bottom:10px}
-nav a{flex:none;text-decoration:none;color:var(--ink);font-size:14px;font-weight:500;padding:8px 14px;border-radius:999px;border:1px solid var(--line);min-height:40px;display:flex;align-items:center;gap:8px}
-nav a.on{background:var(--ink);color:#fff;border-color:var(--ink)}
-nav a i{width:9px;height:9px;border-radius:50%;display:inline-block}
+header p{margin-bottom:22px}
+header p.upd{font-size:13px;margin:-12px 0 22px}
+#upd{font-weight:600;color:var(--ink)}
+.layout{display:grid;grid-template-columns:240px minmax(0,1fr);gap:44px;align-items:start}
+aside{position:sticky;top:24px}
+nav{display:flex;flex-direction:column;gap:20px}
+.menu{display:none}
+.grp{border-top:1px solid var(--line);padding-top:16px}
+.grp span{display:block;font-size:13px;font-weight:600;color:var(--ink);margin:0 0 8px 10px;line-height:1.3}
+.grp span b{display:block;font-size:11px;font-weight:600;color:var(--accent);margin-bottom:2px}
+nav a.dash{font-size:15px;font-weight:600;background:var(--soft);border:1px solid var(--line);padding:12px 14px}
+nav a.dash.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.grp div{display:flex;flex-direction:column;gap:2px}
+nav a{text-decoration:none;color:var(--ink);font-size:14px;font-weight:500;padding:8px 10px;border-radius:8px;display:flex;align-items:center;gap:10px;line-height:1.3}
+nav a:hover{background:var(--soft)}
+nav a.on{background:var(--ink);color:#fff}
+nav a i{width:9px;height:9px;border-radius:50%;flex:none}
 nav a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media(max-width:820px){.layout{grid-template-columns:minmax(0,1fr);gap:20px}aside{position:static}.menu{display:flex;justify-content:space-between;align-items:center;width:100%;font:inherit;font-size:15px;font-weight:600;color:#fff;background:var(--ink);border:0;border-radius:10px;padding:12px 16px;min-height:46px;cursor:pointer}nav{display:none;margin-top:10px;border:1px solid var(--line);border-radius:12px;padding:12px}aside.open nav{display:flex}}
 </style>
 <header>
   <div class="wrap">
-    <h1>M2 IM – Semester 3 overview</h1>
-    <p>Every exam, midterm and deliverable of the semester. Last updated 16 December 2026.</p>
-    <nav id="nav"></nav>
+    <h1>M2 IM – Semester 3 Assessment Overview</h1>
+    <p>On this platform, you will find all the information we collected about the midterms, final exams and deliverables for each course. We hope you like it, good luck 😛</p>
+    <p class="upd"><span id="upd"></span></p>
   </div>
 </header>
 
 <style>
+.info{display:grid;grid-template-columns:max-content 1fr;gap:8px 20px;background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin:16px 0 8px;font-size:15px}
+.info dt{color:var(--muted);font-size:13px;font-weight:600;padding-top:1px}
+.info dd{margin:0}
+h3.sub{font-size:19px;font-weight:600;margin:28px 0 10px}
 main{padding:28px 0 60px}
 main h2{font-size:26px;font-weight:600;margin:0 0 6px}
 .meta{color:var(--muted);font-size:14px;margin:0 0 10px}
@@ -60,71 +77,80 @@ th{text-align:left;font-weight:600;font-size:13px;color:var(--muted);border-bott
 td{border-bottom:1px solid var(--line);padding:9px 10px;vertical-align:top}
 .tag{display:inline-block;padding:3px 10px;border-radius:999px;font-size:13px;font-weight:500;text-decoration:none;color:var(--ink);white-space:nowrap}
 .st{font-size:13px;font-weight:600}
-.st.done{color:var(--done)}.st.up{color:var(--up)}.st.tbc{color:var(--tbc)}
+.st.done{color:var(--done)}.st.up{color:var(--up)}
+.st.today,.st.open{color:#d6336c}
+tr.now td{background:#fff0f6}
 tr.past td{color:var(--muted)}
 .filters{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px}
 .filters button{font:inherit;font-size:14px;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;min-height:40px}
 .filters button.on{background:var(--soft);border-color:var(--accent);color:var(--accent)}
-.unsure li{color:var(--tbc)}
+td:first-child{white-space:nowrap}
 @media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:6.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6em;margin-inline-start:-6.5em;color:var(--muted);font-size:13px}.stack td:empty{display:none}}
 </style>
-<main><div class="wrap" id="view"></div></main>
+<main><div class="wrap layout"><aside id="side"><button id="menu" class="menu" aria-expanded="false"><span id="here">Dashboard</span><span>Courses ▾</span></button><nav id="nav"></nav></aside><div id="view"></div></div></main>
 
 <script>
 {
+/* ===== Last update date (automatic) ===== */
+{
+  const lm=new Date(document.lastModified);
+  document.getElementById('upd').textContent='Last updated: '+lm.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'})+' at '+lm.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'});
+}
+
 /* ===== Courses (colour = tag colour) ===== */
 const C={
- law:{n:'Law Contracts',c:'#ffd6d6'},
- neg:{n:'International Negotiation',c:'#e4ddff'},
- pur:{n:'International Purchasing',c:'#d4ecff'},
- tf:{n:'Trade Financing',c:'#cdf2e6'},
- ihrm:{n:'IHRM',c:'#ffe2c4'},
- pm:{n:'Project Management',c:'#e2f0cb'},
- ba:{n:'Business Analytics',c:'#c9e9ff'},
- di:{n:'Digital Innovation',c:'#ffd9ec'},
- dm:{n:'Digital Marketing',c:'#f0e0ff'},
- il:{n:'Invited Lectures',c:'#e8e8e8'},
- bu:{n:'Busuu',c:'#fff1b8'},
- ge:{n:'GlobalExam',c:'#d9f3f7'},
- th:{n:'Thesis',c:'#eeeeee'}
+ law:{n:'Law Contracts',c:'#ffc9c9'},
+ neg:{n:'International Negotiation',c:'#d0bfff'},
+ pur:{n:'International Purchasing',c:'#a5d8ff'},
+ tf:{n:'Trade Financing',c:'#96f2d7'},
+ ihrm:{n:'IHRM',c:'#ffd8a8'},
+ pm:{n:'Project Management',c:'#c0eb75'},
+ ba:{n:'Business Analytics',c:'#99e9f2'},
+ di:{n:'Digital Innovation (Elective 1)',c:'#fcc2d7'},
+ dm:{n:'Digital Marketing (Elective 2)',c:'#eebefa'},
+ il:{n:'Invited Lectures',c:'#dee2e6'},
+ bu:{n:'Busuu',c:'#ffec99'},
+ ge:{n:'GlobalExam',c:'#b2f2bb'},
+ th:{n:'Thesis',c:'#e6d5c3'}
 };
 
-/* ===== Dashboard rows: [date, course, type, status] (status: done | up | tbc) ===== */
+/* ===== Dashboard rows: [date shown, course, type, end date 'YYYY-MM-DD' or '?', start date if it is a period]. Status and order are automatic. ===== */
 const D=[
- ['October','law','Midterm (French law)','done'],
- ['1–15 Oct','ge','Online test (TOEIC #1)','done'],
- ['November','neg','Test','done'],
- ['Before December','di','Oral (part 1)','done'],
- ['Before December','il','In-class assessment','done'],
- ['Tue 8 Dec','pm','Quiz','done'],
- ['12 Dec','pur','Midterm','done'],
- ['Fri 18 Dec, 23:59','th','Deadline (topic on iCampus)','up'],
- ['Fri 18 Dec','pm','Deliverable (group video)','done'],
- ['Tue 5 Jan','di','Case study (part 2)','up'],
- ['Thu 7 Jan','ba','Deliverable (online path)','up'],
- ['Fri 8 Jan','ba','Final exam (written)','up'],
- ['Fri 8 Jan','ba','Oral (group presentation)','up'],
- ['Fri 8 Jan','law','Midterm (French law, optional)','up'],
- ['1–15 Jan','ge','Online test (TOEIC #2)','up'],
- ['Tue 26 Jan','tf','Oral','up'],
- ['Wed 27 Jan','pur','Final exam','up'],
- ['Wed 27 Jan','law','Final exam (UK law)','up'],
- ['Thu 28 Jan','law','Final exam (French law)','up'],
- ['Thu 28 Jan','ihrm','Final exam','up'],
- ['Thu 28 Jan','bu','Deadline','up'],
- ['Fri 29 Jan, 5 pm','ge','Deadline','up'],
- ['To be confirmed','ihrm','Midterm','tbc'],
- ['To be confirmed','neg','To be confirmed','tbc'],
- ['To be confirmed','dm','To be confirmed','tbc']
+ ['Mon 12 Oct','law','Midterm #1 (French law)','2026-10-12'],
+ ['1–15 Oct','ge','Online test (TOEIC #1)','2026-10-15','2026-10-01'],
+ ['Tue 13 Oct','di','Oral presentation (part 1)','2026-10-13'],
+ ['Before December','il','In-class assessment','2026-11-30'],
+ ['Tue 8 Dec','pm','Quiz','2026-12-08'],
+ ['Thu 10 Dec','pur','Midterm','2026-12-10'],
+ ['Fri 18 Dec','th','Deadline (topic on iCampus)','2026-12-18'],
+ ['Fri 18 Dec','pm','Deliverable (group video)','2026-12-18'],
+ ['Tue 5 Jan','di','Case study','2027-01-05'],
+ ['Thu 7 Jan','ba','Deliverable (online path, 17 lessons)','2027-01-07'],
+ ['Fri 8 Jan','ba','Written exam','2027-01-08'],
+ ['Fri 8 Jan','ba','Oral (group presentation)','2027-01-08'],
+ ['Fri 8 Jan','law','Midterm #2 (French law, optional)','2027-01-08'],
+ ['1–15 Jan','ge','Online test (TOEIC #2)','2027-01-15','2027-01-01'],
+ ['Tue 26 Jan','tf','Oral (group presentation)','2027-01-26'],
+ ['Wed 27 Jan','pur','Final exam','2027-01-27'],
+ ['Wed 27 Jan','law','Final exam (UK law)','2027-01-27'],
+ ['Thu 28 Jan','law','Final exam (French law)','2027-01-28'],
+ ['Thu 28 Jan','ihrm','Final exam','2027-01-28'],
+ ['Fri 29 Jan','bu','Deadline','2027-01-28'],
+ ['Fri 29 Jan','ge','Deadline','2027-01-29'],
+ ['Mon 4 Jan','ihrm','Progress check (diversity audit)','2027-01-04'],
+ ['Mon 25 Jan','ihrm','Deliverable (diversity audit)','2027-01-25'],
+ ['Mon 25 Jan','neg','Written test','2027-01-25'],
+ ['Mon 4 Jan','dm','Midterm (group project: oral + report)','2027-01-04'],
+ ['Wed 6 Jan','dm','Case study','2027-01-06']
 ];
 
-/* ===== Course pages. Text supports **bold**. Sections: grade, dates, todo, unsure ===== */
+/* ===== Course pages. Text supports **bold**. Sections: grade, dates, todo ===== */
 const P={
 law:{meta:'4 ECTS · Managerial and Organizational Culture (BBC 8.3) · Mrs Outters (French law) and Mr Ottley (UK law)',
  grade:{p:'This course has two parts with two different teachers. French law counts for 60% of your grade, and UK law counts for 40%.',
   t:[['Part','Exam','Weight'],['French law','Your best midterm (midterm 1 or midterm 2)','30%'],['French law','Final exam','30%'],['UK law','Final exam (there is no midterm)','40%']],
   after:'On the official grade page, you will see this as: midterm 30% and final exams 70%.'},
- dates:['**October** – You took the first French law midterm. It was a 1-hour written exam on classes 1 to 3 (applicability, sales and distribution). Everyone had to take it.',
+ dates:['**Monday 12 October** – You took the first French law midterm. It was a 1-hour written exam on classes 1 to 3 (applicability, sales and distribution). Everyone had to take it.',
   '**Friday 8 January** – You can take the second French law midterm if you want. It is a 1-hour written exam on classes 4 to 6 (data protection, internet and e-contracts, intellectual property).',
   '**Wednesday 27 January** – UK law final exam. It is a 1-hour written exam with open questions.',
   '**Thursday 28 January** – French law final exam. It is a 2-hour written exam, and you cannot use a computer or any documents. It only covers classes 4 to 6, like the second midterm. The teacher confirmed this in class.'],
@@ -132,8 +158,7 @@ law:{meta:'4 ECTS · Managerial and Organizational Culture (BBC 8.3) · Mrs Outt
   {h:'Should you take the second midterm?',l:['Only your best midterm grade counts, so the second midterm can only help you.','If you want a better grade than in the first midterm, take it. If you are happy with your first grade, you do not need to come.','The second midterm and the French law final are on the same classes, so when you revise for one, you also revise for the other.']},
   {h:'How to answer in French law (Mrs Outters’ advice)',l:['Each question is a short case study. Usually, two companies have a problem and you must give them advice.','Write about 5 to 10 lines for each answer. Explain why, do not just give the answer.','Do not copy the questions, and do not try to write nice sentences. Only give useful and precise information.','Watch your time. Last year, there were 7 questions in 1 hour, so about 8 minutes per question.','When you define something, use your own words and compare it with similar ideas. Do not just repeat the course.']},
   {h:'How to revise French law (classes 4 to 6)',l:['Play the Kahoots called “GDPR I” and “GDPR II”.','You do not need to learn the PowerPoint. Learn the answers to the 35 questions you prepared when you read it.','Make sure you can answer the “Jewels” and “Gaëtan” case studies. Exam questions are similar to “Gaëtan”. The corrections are on iCampus.','Use the mind maps from class, or make your own.','The guide “How to prepare for the mid-term and the final exam” is on iCampus.']},
-  {h:'UK law',l:['There is only one exam: a 1-hour written exam with open questions on Wednesday 27 January. This exam is your whole UK law grade.','The course slides are on iCampus.']}],
- unsure:['We do not know yet what time the second midterm is on Friday 8 January. Check that it does not clash with Business Analytics, which has a session, a written exam and presentations on the same day.']},
+  {h:'UK law',l:['There is only one exam: a 1-hour written exam with open questions on Wednesday 27 January. This exam is your whole UK law grade.','The course slides are on iCampus.']}]},
 
 ba:{meta:'3 ECTS · Exploratory and Elective Courses (BBC 9.3) · Sitraka Forler',
  grade:{t:[['Component','Weight','Details'],
@@ -158,61 +183,72 @@ ba:{meta:'3 ECTS · Exploratory and Elective Courses (BBC 9.3) · Sitraka Forler
   {h:'Register for the online path (before Thursday 17 December)',o:1,l:['Go to ecofinlearning.com/catho-lille/join.','Sign in with a Google or GitHub account.','Enter the class code (you can find it on iCampus) and your first and last name, written as on the university list.','Always use the same account and the same browser.']},
   {h:'During the break',l:['Finish the 17 lessons of the online path before Thursday 7 January.','If you did not take quiz 2 on 17 December, take it before Wednesday 6 January.','Before Session 5, it is a good idea to read the European Commission’s summary page on the AI Act. It takes about one hour.']},
   {h:'Rules about AI',l:['You can use AI to prepare the presentation in class, and you are expected to use it in the Session 5 workshop.','You cannot use AI in the quizzes, in the written exam, or when you present and answer questions.','In your presentation, write one line that says which AI tools you used, what for, and how you checked the results. Using AI without saying so counts as cheating.','Never put personal or confidential data into an AI tool.']},
-  {h:'Good to know',l:['Bring a laptop to every session. You need a Google account for Data Studio and Colab, and you can create a separate one for the course.','If you miss the written exam or the presentation, you get 0 for that part.','If you have an accommodation plan (for example extra time in exams), tell the teacher before 18 December.','The teacher answers emails until 22 December and again from 4 January.','The course page has the slides (the password is given in class), the quizzes and the dates: sitraka.lu/teaching/data-analytics.']}],
- unsure:[]},
+  {h:'Good to know',l:['Bring a laptop to every session. You need a Google account for Data Studio and Colab, and you can create a separate one for the course.','If you miss the written exam or the presentation, you get 0 for that part.','If you have an accommodation plan (for example extra time in exams), tell the teacher before 18 December.','The teacher answers emails until 22 December and again from 4 January.','The course page has the slides (the password is given in class), the quizzes and the dates: sitraka.lu/teaching/data-analytics.']}]},
 
 pm:{meta:'3 ECTS · Managerial and Organizational Culture (BBC 8.3)',
  grade:{p:'The teacher changed the grading at the last minute: there is no final exam any more.',t:[['Component','Weight'],['Group video','50%'],['Quiz','30%'],['Participation','20%']]},
- dates:['**Tuesday 8 December** – You took a 30-minute written quiz. Done.','**Friday 18 December** – Your group handed in its video (8 to 12 minutes, groups of 6). Done.','**January** – You will get your grades back.'],
- todo:[{p:'There is nothing left to do. For information, the video was graded on these points (from the course slides).'},
+ dates:['**Tuesday 8 December** – You took a 30-minute written quiz. Done.','**Friday 18 December** – Deadline to hand in your group video (8 to 12 minutes, groups of 6).'],
+ todo:[{h:'Hand in your group video by Friday 18 December',l:['Your group of 6 makes a video of 8 to 12 minutes about an international project of your choice.','The video should use everything you learnt in the course.','It is graded on the points below (from the course slides).']},
   {h:'Contents of the project',l:['The objectives of the project are clear.','The scope, budget, ROI, timing and risks of failure are explained.','The project charter is shown.','The KPIs and success factors are chosen.','The project team is described: stakeholders, roles, how people work together and international aspects.','There is an internal and external communication plan.','The tools used to track performance and make forecasts are explained.','The quality deliverables are explained.','The expected result of the project is imagined, and the conclusion is built from it.','The video shows how cultural diversity is included and how project communities are involved.','The project is ready to adapt: what happens if something goes wrong, and which agile tools are used.']},
-  {h:'Presentation and group work',l:['The presentation is creative and clear.','The project is clear and consistent.','All team members take part.']}],
- unsure:[]},
+  {h:'Presentation and group work',l:['The presentation is creative and clear.','The project is clear and consistent.','All team members take part.']}]},
 
 pur:{meta:'3 ECTS · International Management Operations (BBC 7.3) · Hervé Blic',
  grade:{t:[['Component','Weight'],['Midterm test','40%'],['Final exam','60%']]},
- dates:['**12 December** – You took the midterm test. It was a written test with 9 questions, including calculations. Done.','**Wednesday 27 January** – Final exam. It is a 2-hour written case study on the whole course: the purchase mission, strategy and follow-up, payments, Incoterms and the negotiation steps.'],
- todo:[{l:['The teacher gave us the final exams of the last two years and explained how to practise with them.','Do these exams in real conditions: 2 hours, with no help. Then check your answers with the course.','Practise the calculations until you get them exactly right.','The five course files are on iCampus.']}],
- unsure:[]},
+ dates:['**Thursday 10 December** – Midterm. A written test with 9 questions, including calculations.','**Wednesday 27 January** – Final exam. It is a 2-hour written case study on the whole course: the purchase mission, strategy and follow-up, payments, Incoterms and the negotiation steps.'],
+ todo:[{l:['The teacher gave us the final exams of the last two years and explained how to practise with them.','Do these exams in real conditions: 2 hours, with no help. Then check your answers with the course.','Practise the calculations until you get them exactly right.','The five course files are on iCampus.']}]},
 
 tf:{meta:'3 ECTS · International Management Operations (BBC 7.3)',
  grade:{l:['Your whole grade comes from one oral presentation.']},
- dates:['**End of January** – You have class days with the teacher. One full day is used to prepare the presentation.','**Tuesday 26 January** – You give your oral presentation.'],
- todo:[{l:['For now, there is nothing to prepare at home, because you build the presentation in class with the teacher.','Make sure you attend the class days at the end of January.','The course slides are on iCampus. They cover international trade finance: the key actors, the risks, the payment instruments and the financing solutions.']}],
- unsure:['We do not know yet at what time the oral is.','We do not know yet if it is individual or in groups.']},
+ dates:['**Tuesday 26 January** – One full day is used to prepare the oral presentation, and you present it in group on that same day.'],
+ todo:[{l:['For now, there is nothing to prepare at home, because you build the presentation in class with the teacher.','The course slides are on iCampus. They cover international trade finance: the key actors, the risks, the payment instruments and the financing solutions.']}]},
 
-ihrm:{meta:'3 ECTS · Managerial and Organizational Culture (BBC 8.3) · B. Gibson',
- grade:{t:[['Component','Weight'],['Midterm (continuous assessment)','50%'],['Final exam','50%']]},
- dates:['**To be confirmed** – The midterm has not been announced yet.','**Thursday 28 January** – Final exam. It is a 1 h 30 written exam, and it is the last exam of the exam week.'],
- todo:[{l:['Ask the teacher what the midterm is.','Prepare for the final exam on Thursday 28 January.','The course documents are on iCampus: the Episode 1 and Episode 2 slides, the Episode 2 summary and the IHRM reader “The People Department”.']}],
- unsure:['We do not know yet the format and date of the midterm, or if it is individual or in groups.']},
+ihrm:{meta:'3 ECTS · Managerial and Organizational Culture (BBC 8.3) · Bernd Gibson',
+ grade:{t:[['Component','Weight','Details'],['Midterm (continuous assessment)','50%','Group work (teams of 2 to 5): Diversity Audit.'],['Final exam','50%','']]},
+ dates:['**Monday 4 January** – Progress check in class: the teacher will ask who works with whom, which organisation you chose and where you are in the project.',
+  '**Monday 25 January** – Diversity Audit: 5 to 8-minute presentation in class, or hand in a podcast or a video.',
+  '**Thursday 28 January** – Final exam. It is a 1 h 30 written exam.'],
+ todo:[
+  {h:'Group work: Diversity Audit (teams of 2 to 5)',l:['Choose an organisation: a company, an NGO or an institution. Carry out a mini-audit of its diversity, equity, inclusion and belonging.','Base your assessment on the Global Diversity, Equity and Inclusion Benchmarks. Decide which level your organisation is at: Level 1 (inactive), Level 2 (reactive), Level 3 (proactive), Level 4 (progressive) or Level 5 (best practice).','Focus on **one or two practices**, for example recruitment, communication, onboarding, meetings, access to information, promotion or training.','Focus on **one category of diversity**, for example age, gender, abilities or nationalities.']},
+  {h:'What you need to include',l:['Your point of view on the organisation.','An interview with at least one person who works inside the organisation. Include an extract of this interview.']},
+  {h:'How to hand it in',l:['Prepare a 5 to 8-minute presentation for Monday 25 January, or make a podcast or a video instead.','The teacher will post more information on iCampus in the next few days.']},
+  {h:'Final exam',l:['The course documents are on iCampus.']}]},
 
-neg:{meta:'3 ECTS · International Management Operations (BBC 7.3)',
- grade:{l:['Your grade is 100% continuous assessment (according to the official grade page).','You have not received any grade in this course yet.']},
- dates:['**November** – There was a written test, but in the end the teacher did not grade it.','Nothing else is planned for now. The course notes talk about a “final exam in January”, but this course is not on the official exam schedule (27–28 January).'],
- todo:[{l:['Ask the teacher what your grade will be based on.','The course documents are on iCampus.']}],
- unsure:['We do not know yet what the grade is based on.','We do not know if there will be a final exam or another test before the end of the semester.']},
+neg:{meta:'3 ECTS · International Management Operations (BBC 7.3) · Éric Mariaud',
+ grade:{t:[['Component','Weight','Details'],['Continuous assessment','100%','Written test in class during the last session, on Monday 25 January. It is not an exam from the official exam week.']]},
+ dates:['**November** – There was a written test, but in the end the teacher did not grade it.',
+  '**Monday 25 January** – Written test in class, during the last session. It is your whole grade for this course.'],
+ todo:[{l:['Prepare for the written test on Monday 25 January.','The course documents are on iCampus.']}]},
 
-di:{meta:'3 ECTS · Exploratory and Elective Courses (BBC 9.3) · two teachers',
- grade:{l:['This course has two parts with two different teachers: part 1 was an oral presentation and part 2 is a case study. We do not know yet how much each part counts.','There is no final exam. The first syllabus mentioned one, but it was cancelled.']},
- dates:['**Before December** – Part 1: you gave an oral presentation. Done.','**Tuesday 5 January** – Part 2: case study, online (video call). The second teacher focuses on digital innovation and AI.'],
- todo:[{l:['Prepare for the case study on Tuesday 5 January.','Ask the teacher about the format before the holidays.']}],
- unsure:['We do not know yet how much each part counts.','We do not know yet the format of the case study: individual or in groups, how long it lasts, if documents and AI are allowed, and what is expected.']},
+di:{meta:'3 ECTS · Exploratory and Elective Courses (BBC 9.3) · Amer Chouaib (part 1) and Nicolas Feutry (part 2)',
+ grade:{p:'This course has two parts with two different teachers. Each part counts for 50% of your grade.',
+  t:[['Part','Teacher','Topic','Assessment','Weight'],['Part 1','Amer Chouaib','Information systems, AI and market intelligence','Oral presentation in groups','50%'],['Part 2','Nicolas Feutry','Digital transformation and digital marketing','Case study, 2 hours, online','50%']]},
+ dates:['**Tuesday 13 October** – Part 1: you gave an oral presentation in groups. Done.',
+  '**Tuesday 10 November** – Part 2, session 1 on Teams (5 pm – 7 pm).',
+  '**Friday 11 December** – Part 2, session 2 on Teams (4 pm – 6 pm).',
+  '**Friday 18 December** – Part 2, session 3 on campus (1 pm – 5 pm).',
+  '**Tuesday 5 January** – Part 2: the case study, online, from 5 pm to 7 pm.'],
+ todo:[
+  {h:'Prepare the case study (part 2)',l:['The case study is on Tuesday 5 January from 5 pm to 7 pm, online. It lasts 2 hours.','It is based on Nicolas Feutry\u2019s module on digital transformation. The module covers what digital transformation is and why it matters for companies, how Covid-19 sped it up, the Accor vs Airbnb case, change management (how to get all stakeholders to adopt a digital plan) and digital marketing.','His slides are on iCampus.']}]},
 
-dm:{meta:'3 ECTS · Exploratory and Elective Courses (BBC 9.3) · for students who chose this elective',
- grade:{l:['We do not have this information yet.']},dates:['We do not have this information yet.'],todo:[{l:['We do not have this information yet.']}],
- unsure:['The grading, the dates and what to do will be added soon.']},
+dm:{meta:'3 ECTS · Exploratory and Elective Courses (BBC 9.3) · Claire Sancelot',
+ grade:{p:'There are two assessments, both done in class: a group project (midterm) and a case study at the end of the course.',
+  t:[['Assessment','Format','Details','Weight'],['Midterm','Group project (4 to 5 students)','An oral presentation in class and a written report.','50%'],['End-of-course case study','Case study, in class','','50%']]},
+ dates:['**Monday 4 January** – Midterm: oral presentation in class and written report.','**Wednesday 6 January** – Case study in class, at the end of the course.'],
+ todo:[
+  {h:'The midterm project',l:['Your group acts as the digital marketing agency of a company. You design a 3-month digital marketing campaign that targets one generation: Millennials, Gen Z or Gen Alpha.','You choose one company from the list: L\u2019Occitane en Provence, S\u00e9zane, Oddbox, Nothing, Mama Shelter, Pol\u00e8ne, Alo Yoga, Liquid Death or The Hive Eco Store. Each company comes with a key challenge to solve.','Your work must show that you understand digital ecosystems and trends, mix creativity and analytics, use real KPIs and channels, and think about ethics and sustainability.']},
+  {h:'What your project must contain',l:['**Part 1 \u2013 Situation analysis:** the brand\u2019s current marketing tools (CRM, CDP, DMP, GA4), its owned, earned and paid media, its funnel (awareness, conversion, retention), a competitor benchmark, and its data sources and privacy limits (GDPR, CCPA).','**Part 2 \u2013 Campaign plan (35 points):** budget split between paid, owned and earned channels, use of AI and automation, advanced targeting, conversion (landing pages, A/B tests), performance metrics (CAC, CLV, ROI, ROAS, CTR, CVR, NPS, engagement rate) and a justified attribution model.','**Part 3 \u2013 Measurement framework and dashboards (25 points):** North-Star metrics, a dashboard mock-up (GA4 or Looker Studio style), how often you report and how data is collected automatically, incrementality testing and cross-device tracking.','**Part 4 \u2013 Reporting and reflection:** how success will be reported, a 3-month timeline with key milestones, and the main risks with how to limit them.']},
+  {h:'The oral presentation',l:['10 to 15 minutes per group, then 5 minutes of questions.','You cannot read your notes: speak naturally.','Follow the 5x5 rule: no more than 5 bullet points per slide and 5 words per line.','Use visuals rather than text: graphs, campaign visuals, screenshots, mock-ups or moodboards. Avoid paragraphs and big tables.','Every group member must speak. Dress code: business casual.','Suggested slides: brand and target (1), digital audit (1), campaign concept and creative idea (2\u20133), KPIs (1), ethics, AI and sustainability (1), conclusion (1).']},
+  {h:'The written report',l:['8 to 10 pages, not counting the cover page, bibliography and appendices. Word or PDF, Times New Roman or Arial, size 12, line spacing 1.5.','Include a cover page (group name, student names, brand, date, course title), a table of contents and page numbers on every page.','Sections: executive summary (1 page), brand analysis (2 pages), campaign plan (3\u20134 pages), measurement and KPIs (1 page), ethics and sustainability (1 page), conclusion (\u00bd to 1 page).','Cite all your sources in APA or Harvard style. Put visuals, screenshots, charts and mock-ups in the appendices.']}]},
 
 il:{meta:'1 ECTS · Exploratory and Elective Courses (BBC 9.3)',
- grade:{l:['Your whole grade was given in class.']},dates:['**Before December** – You were graded in class. Done.'],todo:[{l:['There is nothing left to do. This course is finished.']}],unsure:[]},
+ grade:{l:['Your whole grade was given in class.']},dates:['**Before December** – You were graded in class. Done.'],todo:[{l:['There is nothing left to do. This course is finished.']}]},
 
 bu:{meta:'3 ECTS · Exploratory and Elective Courses (BBC 9.3) · for students who chose Busuu instead of a Topic in Business elective',
- grade:{t:[['Criterion','Points','What you need to do'],['Time on the platform','7','Spend 18 hours on Busuu. If you spend less, you get part of the points.'],['Course progression','6','Finish 100% of your course. If you finish less, you get part of the points.'],['Proof of level','4','Pass a certificate on the platform, or show that you moved up a level (for example from A1 to A2).']],
-  after:'The teacher reminds us that a Topic in Business elective is 18 hours of class plus preparation. That is why 18 hours are expected here.'},
+ grade:{t:[['Criterion','Points','What you need to do'],['Time on the platform','7','Spend 18 hours on Busuu. If you spend less, you get part of the points.'],['Course progression','6','Finish 100% of your course. If you finish less, you get part of the points.'],['Proof of level','4','Pass a certificate on the platform, or show that you moved up a level (for example from A1 to A2).']]},
  dates:['**Thursday 28 January** – This is the end of the semester and the last day to finish your hours, your progression and your proof of level.'],
- todo:[{o:1,l:['Always log in with your university email address (firstname.lastname@lacatholille.fr). If you work without logging in, or with another account, your work is not counted.','Reach 18 hours and 100% progression.','Pass the certificate on the platform, or move up a level, to get the last 4 points.']},
-  {h:'How to check your progress',l:['You can see your progress on your Busuu profile.','You can also use the file the teacher shared. Column V shows your total time. Column AB shows your progression if you took one course, and column AC if you took several courses.']}],
- unsure:[]},
+ todo:[{h:'How to get the maximum grade',l:['Always log in with your university email address (firstname.lastname@lacatholille.fr). If you work without logging in, or with another account, your work is not counted.','The 18 hours and the 100% progression are not compulsory: they are what you need for the maximum points. If you do less, you still get part of the points.','For the last 4 points, pass the certificate on the platform or move up a level.']},
+  {h:'Live courses',l:['If live courses are included in your Busuu access, you can attend up to 12 of them. Each one lasts 45 minutes.','The time you spend in live courses counts in your 18 hours.']},
+  {h:'How to check your progress',l:['You can see your progress on your Busuu profile.','You can also use the file the teacher shared. Column V shows your total time. Column AB shows your progression if you took one course, and column AC if you took several courses.']}]},
 
 ge:{meta:'1 ECTS each semester · Exploratory and Elective Courses (BBC 9.3) · English and TOEIC preparation, online only',
  grade:{p:'Your grade is out of 20, and GlobalExam calculates it automatically (see page 7 of the user guide).',
@@ -227,13 +263,25 @@ ge:{meta:'1 ECTS each semester · Exploratory and Elective Courses (BBC 9.3) · 
   {h:'How to access GlobalExam',l:['You can only open GlobalExam through iCampus, in the course “26-27 GlobalExam Masters”. Never log in directly on the GlobalExam website.','Use an up-to-date version of Google Chrome or Firefox. If something does not work, clear your cache and cookies. For speaking exercises, allow your microphone (on Firefox, untick “Block audio playback” in Privacy & Security).']},
   {h:'How to take TOEIC test #2 (1–15 January)',o:1,l:['On iCampus, open “26-27 GlobalExam Masters” and click “Accéder à GlobalExam en cliquant ici”.','Click “UCL – Université Catholique de Lille”, then click the January TOEIC test.','Click “Lancer” and do the whole test without stopping (about 2 hours).','Before you start, check your internet connection and make sure you are in a quiet place. You cannot take the test again, whatever happens.']},
   {h:'Your learning path (before 29 January, 5 pm)',l:['You can find your learning path on the home page (“Accueil”) or in the “Parcours” tab.','Try to reach at least 6 hours of work, 50% progress and a 75% average score.','You can see your progress on “Accueil”, “Parcours” or “Statistiques”, and your average score in “Statistiques”.','To see your practice time, go to “Statistiques” → “Toute votre activité” and choose the period from 30 September 2026 to 29 January 2027.']},
-  {h:'If you need help',l:['If you have a technical problem, write to GlobalExam support at support@global-exam.com. They answer within 24 hours, Monday to Friday from 9:30 am to 6 pm (closed at weekends).']}],
- unsure:[]}
+  {h:'If you need help',l:['If you have a technical problem, write to GlobalExam support at support@global-exam.com. They answer within 24 hours, Monday to Friday from 9:30 am to 6 pm (closed at weekends).']}]}
 };
 
 /* Tab order */
-const ORDER=['law','pur','ihrm','ba','tf','di','ge','bu','pm','neg','dm','il'];
-const ST={done:'Done',up:'Upcoming',tbc:'To be confirmed'};
+const GROUPS=[
+ ['BBC 7.3','International Management Operations',['pur','neg','tf']],
+ ['BBC 8.3','Managerial & Organizational Culture',['law','ihrm','pm']],
+ ['BBC 9.3','Exploratory & Elective Courses',['ba','di','dm','bu','ge','il']]
+];
+const ST={done:'Done',up:'Upcoming',today:'Today',open:'Open now'};
+const today=()=>{const t=new Date();return t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0')};
+const status=r=>{
+  if(!/^\d{4}-\d{2}-\d{2}$/.test(r[3]||'')) return 'up';
+  const t=today(), start=r[4]||r[3];
+  if(t>r[3]) return 'done';
+  if(t===r[3]&&!r[4]) return 'today';
+  if(t>=start) return 'open';
+  return 'up';
+};
 
 const b=s=>s.replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>');
 const tag=k=>k==='th'?`<span class="tag" style="background:${C.th.c}">${C.th.n}</span>`:`<a class="tag" href="#${k}" style="background:${C[k].c}">${C[k].n}</a>`;
@@ -241,33 +289,53 @@ const list=(l,o)=>`<${o?'ol':'ul'}>${l.map(x=>`<li>${b(x)}</li>`).join('')}</${o
 const tbl=t=>`<div class="scroll"><table class="stack"><thead><tr>${t[0].map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody>${t.slice(1).map(r=>`<tr>${r.map(c=>`<td>${b(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
 
 const nav=document.getElementById('nav'), view=document.getElementById('view');
-nav.innerHTML=`<a href="#dashboard" data-k="dashboard">Dashboard</a>`+ORDER.map(k=>`<a href="#${k}" data-k="${k}"><i style="background:${C[k].c}"></i>${C[k].n}</a>`).join('');
+const pill=k=>`<a href="#${k}" data-k="${k}"><i style="background:${C[k].c}"></i>${C[k].n}</a>`;
+nav.innerHTML=`<a class="dash" href="#dashboard" data-k="dashboard">Dashboard</a>`+GROUPS.map(([c,t,ks])=>`<div class="grp"><span><b>${c}</b>${t}</span><div>${ks.map(pill).join('')}</div></div>`).join('');
 
 let filter='all';
+const key=r=>{const s=r[4]||r[3]||'';return /^\d{4}-\d{2}-\d{2}$/.test(s)?s:'9999'};
+const byDate=(a,b)=>key(a)<key(b)?-1:key(a)>key(b)?1:0;
+const when=r=>{
+  if(!r[3]||!/^(Mon|Tue|Wed|Thu|Fri|Sat|Sun|\d)/.test(r[0])) return r[0];
+  const extra=r[0].includes(',')?', '+r[0].split(',').slice(1).join(',').trim():'';
+  const d=s=>new Date(s+'T12:00');
+  if(r[4]) return d(r[4]).getDate()+'–'+d(r[3]).toLocaleDateString('en-GB',{day:'numeric',month:'long'})+extra;
+  return d(r[3]).toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'})+extra;
+};
 function dash(){
-  const rows=D.filter(r=>filter==='all'||r[3]===filter);
+  const rows=[...D].sort(byDate).map(r=>[when(r),r[1],r[2],status(r)]).filter(r=>filter==='all'||r[3]===filter||(filter==='up'&&(r[3]==='today'||r[3]==='open')));
+  const isFinal=r=>/^Final exam/.test(r[2]);
+  const table=(title,rs)=>`<h3 class="sub">${title}</h3>`+(rs.length?`<div class="scroll"><table class="stack"><thead><tr><th>Date</th><th>Course</th><th>Type</th><th>Status</th></tr></thead><tbody>
+  ${rs.map(r=>`<tr class="${r[3]==='done'?'past':(r[3]==='today'||r[3]==='open')?'now':''}"><td>${r[0]}</td><td>${tag(r[1])}</td><td>${r[2]}</td><td><span class="st ${r[3]}">${ST[r[3]]}</span></td></tr>`).join('')}
+  </tbody></table></div>`:'<p class="meta">Nothing here for this filter.</p>');
   view.innerHTML=`<h2>Dashboard</h2><p class="meta">All deadlines in date order. Click a course to open its page with the full conditions.</p>
-  <div class="filters">${[['all','All'],['up','Upcoming'],['done','Done'],['tbc','To be confirmed']].map(([k,l])=>`<button data-f="${k}" class="${filter===k?'on':''}">${l}</button>`).join('')}</div>
-  <div class="scroll"><table class="stack"><thead><tr><th>Date</th><th>Course</th><th>Type</th><th>Status</th></tr></thead><tbody>
-  ${rows.map(r=>`<tr class="${r[3]==='done'?'past':''}"><td>${r[0]}</td><td>${tag(r[1])}</td><td>${r[2]}</td><td><span class="st ${r[3]}">${ST[r[3]]}</span></td></tr>`).join('')}
-  </tbody></table></div>`;
+  <div class="filters">${[['all','All'],['up','Upcoming'],['done','Done']].map(([k,l])=>`<button data-f="${k}" class="${filter===k?'on':''}">${l}</button>`).join('')}</div>
+  ${table('Continuous assessment',rows.filter(r=>!isFinal(r)))}
+  ${table('Final exams',rows.filter(isFinal))}`;
   view.querySelectorAll('[data-f]').forEach(x=>x.onclick=()=>{filter=x.dataset.f;dash()});
 }
+const info=m=>{
+  const [e,bl,...r]=m.split(' · '), x=r.join(' · ');
+  return `<dl class="info"><dt>Credits</dt><dd>${e}</dd><dt>Block</dt><dd>${bl}</dd>${x?`<dt>${/^(for |English)/i.test(x)?'Note':'Teachers'}</dt><dd>${x}</dd>`:''}</dl>`;
+};
 function page(k){
   const p=P[k], g=p.grade;
-  view.innerHTML=`<h2><span class="tag" style="background:${C[k].c};font-size:22px;padding:4px 14px">${C[k].n}</span></h2><p class="meta">${p.meta}</p>
+  view.innerHTML=`<h2><span class="tag" style="background:${C[k].c};font-size:22px;padding:4px 14px">${C[k].n}</span></h2>${info(p.meta)}
   <section class="blk"><h3>Grade</h3>${g.p?`<p>${b(g.p)}</p>`:''}${g.t?tbl(g.t):''}${g.l?list(g.l):''}${g.after?`<p>${b(g.after)}</p>`:''}${g.t2?`<p>${g.t2h}</p>${tbl(g.t2)}`:''}</section>
   <section class="blk"><h3>Dates</h3>${list(p.dates)}</section>
-  <section class="blk"><h3>What to do</h3>${p.todo.map(s=>(s.h?`<h4>${s.h}</h4>`:'')+(s.p?`<p>${b(s.p)}</p>`:'')+(s.l?list(s.l,s.o):'')).join('')}</section>
-  <section class="blk unsure"><h3>Unsure</h3>${p.unsure.length?list(p.unsure):'<p>Nothing.</p>'}</section>`;
+  <section class="blk"><h3>What to do</h3>${p.todo.map(s=>(s.h?`<h4>${s.h}</h4>`:'')+(s.p?`<p>${b(s.p)}</p>`:'')+(s.l?list(s.l,s.o):'')).join('')}</section>`;
 }
 function route(){
   const k=(location.hash||'#dashboard').slice(1);
   const key=P[k]?k:'dashboard';
   nav.querySelectorAll('a').forEach(a=>a.classList.toggle('on',a.dataset.k===key));
+  document.getElementById('here').textContent=key==='dashboard'?'Dashboard':C[key].n;
+  side.classList.remove('open'); menu.setAttribute('aria-expanded','false');
   key==='dashboard'?dash():page(key);
   window.scrollTo(0,0);
 }
+const side=document.getElementById('side'), menu=document.getElementById('menu');
+menu.onclick=()=>{const o=side.classList.toggle('open');menu.setAttribute('aria-expanded',o)};
 addEventListener('hashchange',route);
 route();
 }
