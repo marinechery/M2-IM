@@ -86,6 +86,7 @@ tr.past td{color:var(--muted)}
 .filters button.on{background:var(--soft);border-color:var(--accent);color:var(--accent)}
 td:first-child{white-space:nowrap}
 @media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:6.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6em;margin-inline-start:-6.5em;color:var(--muted);font-size:13px}.stack td:empty{display:none}}
+@media(max-width:600px){.dl tr{grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;padding:14px 0}.dl td{padding:0}.dl td::before{display:none}.dl td:nth-child(1){grid-column:1;grid-row:1;font-weight:600}.dl td:nth-child(4){grid-column:2;grid-row:1;text-align:end}.dl td:nth-child(2){grid-column:1/-1;grid-row:2}.dl td:nth-child(3){grid-column:1/-1;grid-row:3;color:var(--muted)}}
 </style>
 <main><div class="wrap layout"><aside id="side"><button id="menu" class="menu" aria-expanded="false"><span id="here">Dashboard</span><span>Courses ▾</span></button><nav id="nav"></nav></aside><div id="view"></div></div></main>
 
@@ -305,7 +306,7 @@ const when=r=>{
 function dash(){
   const rows=[...D].sort(byDate).map(r=>[when(r),r[1],r[2],status(r)]).filter(r=>filter==='all'||r[3]===filter||(filter==='up'&&(r[3]==='today'||r[3]==='open')));
   const isFinal=r=>/^Final exam/.test(r[2]);
-  const table=(title,rs)=>`<h3 class="sub">${title}</h3>`+(rs.length?`<div class="scroll"><table class="stack"><thead><tr><th>Date</th><th>Course</th><th>Type</th><th>Status</th></tr></thead><tbody>
+  const table=(title,rs)=>`<h3 class="sub">${title}</h3>`+(rs.length?`<div class="scroll"><table class="stack dl"><thead><tr><th>Date</th><th>Course</th><th>Type</th><th>Status</th></tr></thead><tbody>
   ${rs.map(r=>`<tr class="${r[3]==='done'?'past':(r[3]==='today'||r[3]==='open')?'now':''}"><td>${r[0]}</td><td>${tag(r[1])}</td><td>${r[2]}</td><td><span class="st ${r[3]}">${ST[r[3]]}</span></td></tr>`).join('')}
   </tbody></table></div>`:'<p class="meta">Nothing here for this filter.</p>');
   view.innerHTML=`<h2>Dashboard</h2><p class="meta">All deadlines in date order. Click a course to open its page with the full conditions.</p>
